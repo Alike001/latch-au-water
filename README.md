@@ -143,6 +143,10 @@ unknown metric, unreachable agency and caching.
 
 ## Telegraph
 
+- **Miner id 7658** (`latch-au-water`), registered on Ethereum Sepolia on 2026-12-29:
+  tx [`0xd5c50307…14dcff0e`](https://sepolia.etherscan.io/tx/0xd5c503078d2c7206955a8fa257f43ab96c926a9e94bba6951f7cbf2314dcff0e),
+  floor price $0.01, YAML pinned at commit `215c223` (SHA-256 `0x0a3105c8…df9f915c`).
+  Status: `curl https://devnode.telegraphprotocol.com/api/miners/7658/validation`
 - Intent: `SENSOR_TELEMETRY_VERIFY_GENERAL` (fields `sensor`, `metric` → `value`, `unit`, `observed_at`)
 - Miner configuration: [`miner.yaml`](miner.yaml)
 - Deploy: [`render.yaml`](render.yaml) (Render web service, free plan, health check `/health`)
