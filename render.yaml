@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: latch-au-water
+    runtime: node
+    plan: starter # the free plan sleeps when idle, and Telegraph's calls then time out
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

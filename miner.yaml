@@ -1,0 +1,90 @@
+version: "1"
+kind: miner
+slug: latch-au-water
+protocol: generic
+name: Latch AU Water Telemetry
+description: >-
+  Live river-gauge telemetry from Australian state water agencies (Victoria DEECA
+  WMIS and the Queensland Government water monitoring portal), read directly from
+  the agency's Hydstra service. Water level, discharge, water temperature,
+  electrical conductivity and dissolved oxygen, with the agency's own quality code,
+  station identity and a source URL. Refuses stale, future-dated, agency-flagged or
+  telemetry-overdue readings and unknown sites instead of guessing. CC BY 4.0.
+base_url: https://latch-au-water.onrender.com
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 60
+circuit_threshold: 3
+circuit_cooldown_seconds: 15
+
+endpoints:
+  - path: /telemetry
+    external_path: /telemetry
+    method: GET
+    description: >-
+      Latest live reading for one Australian river gauge and one metric. Victorian
+      sites are 6-digit numbers (VIC 405200 = Goulburn River at Murchison);
+      Queensland sites are 6 digits and a letter (QLD 143001C = Brisbane River at
+      Savages Crossing).
+    intents:
+      - SENSOR_TELEMETRY_VERIFY_GENERAL
+    params:
+      query:
+        required:
+          - name: sensor
+            type: string
+            intents: ["*"]
+            description: >-
+              Australian gauge site, optionally with its state: "VIC 405200",
+              "405200", "QLD 143001C" or "143001C".
+          - name: metric
+            type: string
+            intents: ["*"]
+            description: >-
+              One of: water level (also gage/gauge height, stage), discharge
+              (streamflow), water temperature, electrical conductivity, dissolved
+              oxygen.
+
+input_schema:
+  type: object
+  required: [sensor, metric]
+  additionalProperties: false
+  properties:
+    sensor: { type: string }
+    metric: { type: string }
+
+output_schema:
+  type: object
+  required: [sensor, metric, value, unit, observed_at]
+  properties:
+    sensor: { type: string }
+    metric: { type: string }
+    value: { type: number }
+    unit: { type: string }
+    observed_at: { type: string }
+    source: { type: string }
+    station: { type: object }
+    quality: { type: object }
+    integrity: { type: object }
+    age_seconds: { type: integer }
+    licence: { type: string }
+    attribution: { type: string }
+    source_url: { type: string }
+    served_at: { type: string }
+
+intent_mapping:
+  SENSOR_TELEMETRY_VERIFY_GENERAL:
+    endpoint: /telemetry
+    input:
+      sensor: { from: sensor }
+      metric: { from: metric }
+    output:
+      sensor: { path: sensor }
+      metric: { path: metric }
+      value: { path: value }
+      unit: { path: unit }
+      observed_at: { path: observed_at }
+
+semantics:
+  supported_intents:
+    - SENSOR_TELEMETRY_VERIFY_GENERAL
