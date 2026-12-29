@@ -2,7 +2,7 @@ services:
   - type: web
     name: latch-au-water
     runtime: node
-    plan: starter # the free plan sleeps when idle, and Telegraph's calls then time out
+    plan: free # sleeps after 15 idle minutes; .github/workflows/keep-alive.yml pings /health every 10
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /health

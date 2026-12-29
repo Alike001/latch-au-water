@@ -110,6 +110,12 @@ and the Bureau of Meteorology (non-commercial terms, scraping banned).
 
 ## Reliability, cost and latency
 
+- **Hosting:** Render **free plan**, at `https://latch-au-water.onrender.com`.
+  The free plan sleeps after 15 minutes without traffic, and the first request
+  after that waits about a minute while the service wakes. A GitHub Actions job
+  ([`keep-alive.yml`](.github/workflows/keep-alive.yml)) calls `/health` every
+  10 minutes to keep it awake. GitHub runs schedules on a best-effort basis, so
+  an occasional cold start can still happen.
 - **Health:** `GET /health` returns uptime and counts of answered, refused and
   failed requests. `GET /` describes the service.
 - **Latency:** the agency is called live. Queensland typically answers in
@@ -139,7 +145,7 @@ unknown metric, unreachable agency and caching.
 
 - Intent: `SENSOR_TELEMETRY_VERIFY_GENERAL` (fields `sensor`, `metric` → `value`, `unit`, `observed_at`)
 - Miner configuration: [`miner.yaml`](miner.yaml)
-- Deploy: [`render.yaml`](render.yaml) (Render web service, health check `/health`)
+- Deploy: [`render.yaml`](render.yaml) (Render web service, free plan, health check `/health`)
 
 ## Limitations
 
