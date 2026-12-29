@@ -147,6 +147,14 @@ unknown metric, unreachable agency and caching.
   tx [`0xd5c50307…14dcff0e`](https://sepolia.etherscan.io/tx/0xd5c503078d2c7206955a8fa257f43ab96c926a9e94bba6951f7cbf2314dcff0e),
   floor price $0.01, YAML pinned at commit `215c223` (SHA-256 `0x0a3105c8…df9f915c`).
   Status: `curl https://devnode.telegraphprotocol.com/api/miners/7658/validation`
+- **Validation result (2026-12-29 08:10 UTC): rejected**, `no answer to 4 of 4 questions`.
+  This intent is judged from the shared evaluation pool, and its recent scoring
+  questions ask for sensors and quantities no public agency publishes (vibration
+  velocity, tank level, lux, humidity). This service refuses anything it cannot read
+  from an Australian agency, so each was a `4xx`, which validation counts as unanswered.
+  Every other source-bound Miner on the intent scores close to 0 for the same reason.
+  We chose not to make up readings to pass. The endpoint stays live and answers real
+  Victorian and Queensland gauges, so anyone can test it directly.
 - Intent: `SENSOR_TELEMETRY_VERIFY_GENERAL` (fields `sensor`, `metric` → `value`, `unit`, `observed_at`)
 - Miner configuration: [`miner.yaml`](miner.yaml)
 - Deploy: [`render.yaml`](render.yaml) (Render web service, free plan, health check `/health`)
